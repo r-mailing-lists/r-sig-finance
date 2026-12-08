@@ -38,6 +38,42 @@
       "thread_depth": 1,
       "month": "2026-12",
       "source_url": "https://stat.ethz.ch/pipermail/r-sig-finance/2026q4/015366.html"
+    },
+    {
+      "id": "msg-d470dca12da2",
+      "message_id": "<CAPZA_qJ-9qQ4Sdi4cQyP=dJB7BJQpKaWYST7P8pkjiZE8h-krA@mail.gmail.com>",
+      "from_name": "Andre Luiz Tietbohl Ramos",
+      "from_email_hash": "f1ee93083eaa5e3d9542ed0100870dcc6aa41f547a0a089c66b564f768a77107",
+      "date": "2026-12-07T18:07:54Z",
+      "subject": "[R-SIG-Finance] Using BreakPoints package for 250d breakout on close price series",
+      "subject_clean": "Using BreakPoints package for 250d breakout on close price series",
+      "in_reply_to": null,
+      "references": [],
+      "body_plain": "Hello everyone,\n\nI wonder is the package could be used for finding the 250d breakout points\nalong a close price time series? If you agree it uses three methods for\nthis detection: ?student?, ?mann-whitney?,?SNHT? (default),?buishand? and\n?pettit?.\n\nThe parameters I'm using are serie: close price, n_max: 1, n_period: 250.\nRight now I'm trying to find breakout points using the function below with\nno success,\n\n########################    Breakout\n ####################################\n## Overview of the 250-Day Breakout Strategy via tidyfinance\n## A 250-day breakout strategy focuses on identifying stocks that have\nsurpassed their 250-day\n## moving average while also exhibiting above-average trading volume. This\napproach helps\n## traders spot potential upward trends and strong market interest.\n## library(tidyverse)\n## library(tidyfinance)\n## Example usage\n## breakout_stocks <- find_breakouts(c(\"AAPL\", \"MSFT\"), \"2000-01-01\",\n\"2024-12-31\")\n##\n## Function to identify 250-day breakout stocks\nfind_breakouts <- function(symbols, start_date, end_date) {\n    ## get prices\n    prices <- download_data(domain = \"Stock Prices\", symbols = symbols,\n                            start_date = start_date, end_date = end_date)\n\n    ## Calculate the 250-day moving average\n    prices <- prices %>%\n        mutate(moving_average = rollmean(close, 250, fill = NA, align =\n\"right\")) %>%\n        group_by(symbol) %>%\n        mutate(avg_volume = rollmean(volume, 50, fill = NA, align =\n\"right\")) %>%\n        ungroup()\n\n    ## Identify breakouts\n    breakouts <- prices %>%\n        filter(close > moving_average & volume > avg_volume) %>%\n        select(symbol, date, close, moving_average, volume, avg_volume)\n\n    return(breakouts)\n}\n\n> breakout_stocks <- find_breakouts(c(\"AAPL\", \"MSFT\"), \"2000-01-01\",\n\"2024-12-31\")\nError in download_data(domain = \"Stock Prices\", symbols = symbols,\nstart_date = start_date,  (from #3) :\n  argument \"type\" is missing, with no default\n>\n\nApparently, the domain \"Stock Prices\" does not exist.\nSystem: OSX v11.7.11, R v4.5.2\n\nTIA,\n\n--\nAndr? Luiz Tietbohl Ramos, PhD.\n\n\t[[alternative HTML version deleted]]",
+      "body_snippet": "Hello everyone,\n\nI wonder is the package could be used for finding the 250d breakout points\nalong a close price time series? If you agree it uses three methods for\nthis detection: ?student?, ?mann-whi",
+      "thread_id": "thread-d470dca12da2",
+      "thread_depth": 0,
+      "month": "2026-12",
+      "source_url": "https://stat.ethz.ch/pipermail/r-sig-finance/2026q4/015367.html"
+    },
+    {
+      "id": "msg-92f917f50d63",
+      "message_id": "<CAPPM_gQjOXMVQ962GG_TVpNgd8bUQ11kaZqzymwc9xL8ZzKZQA@mail.gmail.com>",
+      "from_name": "Joshua Ulrich",
+      "from_email_hash": "23f6c30ff3bdcca471f7faac8696c097be744a921830fdf6ee417f06337a1b60",
+      "date": "2026-12-07T18:40:35Z",
+      "subject": "[R-SIG-Finance] Using BreakPoints package for 250d breakout on close price series",
+      "subject_clean": "Using BreakPoints package for 250d breakout on close price series",
+      "in_reply_to": "<CAPZA_qJ-9qQ4Sdi4cQyP=dJB7BJQpKaWYST7P8pkjiZE8h-krA@mail.gmail.com>",
+      "references": [
+        "<CAPZA_qJ-9qQ4Sdi4cQyP=dJB7BJQpKaWYST7P8pkjiZE8h-krA@mail.gmail.com>"
+      ],
+      "body_plain": "On Mon, Dec 7, 2026 at 12:08?PM Andre Luiz Tietbohl Ramos\n<andreltramos at gmail.com> wrote:\n>\n> Hello everyone,\n>\n> I wonder is the package could be used for finding the 250d breakout points\n> along a close price time series? If you agree it uses three methods for\n> this detection: ?student?, ?mann-whitney?,?SNHT? (default),?buishand? and\n> ?pettit?.\n>\n> The parameters I'm using are serie: close price, n_max: 1, n_period: 250.\n> Right now I'm trying to find breakout points using the function below with\n> no success,\n>\n> ########################    Breakout\n>  ####################################\n> ## Overview of the 250-Day Breakout Strategy via tidyfinance\n> ## A 250-day breakout strategy focuses on identifying stocks that have\n> surpassed their 250-day\n> ## moving average while also exhibiting above-average trading volume. This\n> approach helps\n> ## traders spot potential upward trends and strong market interest.\n> ## library(tidyverse)\n> ## library(tidyfinance)\n> ## Example usage\n> ## breakout_stocks <- find_breakouts(c(\"AAPL\", \"MSFT\"), \"2000-01-01\",\n> \"2024-12-31\")\n> ##\n> ## Function to identify 250-day breakout stocks\n> find_breakouts <- function(symbols, start_date, end_date) {\n>     ## get prices\n>     prices <- download_data(domain = \"Stock Prices\", symbols = symbols,\n>                             start_date = start_date, end_date = end_date)\n>\n>     ## Calculate the 250-day moving average\n>     prices <- prices %>%\n>         mutate(moving_average = rollmean(close, 250, fill = NA, align =\n> \"right\")) %>%\n>         group_by(symbol) %>%\n>         mutate(avg_volume = rollmean(volume, 50, fill = NA, align =\n> \"right\")) %>%\n>         ungroup()\n>\n>     ## Identify breakouts\n>     breakouts <- prices %>%\n>         filter(close > moving_average & volume > avg_volume) %>%\n>         select(symbol, date, close, moving_average, volume, avg_volume)\n>\n>     return(breakouts)\n> }\n>\n> > breakout_stocks <- find_breakouts(c(\"AAPL\", \"MSFT\"), \"2000-01-01\",\n> \"2024-12-31\")\n> Error in download_data(domain = \"Stock Prices\", symbols = symbols,\n> start_date = start_date,  (from #3) :\n>   argument \"type\" is missing, with no default\n> >\n>\n> Apparently, the domain \"Stock Prices\" does not exist.\n\nI don't understand how you reached that conclusion. The error is:\n\nError in download_data(domain = \"Stock Prices\", ...\n   argument \"type\" is missing, with no default\n\nWhich is clear to me, even without looking at your code or being\nfamiliar with any of the packages you're using. The download_data()\nfunction expects you to set a value for the `type` argument, and your\ncall to download_data() doesn't specify `type`. So the solution is to\nspecify a value for the `type` argument.\n\nThis is also the type of thing that something like ChatGPT can help\nyou with very quickly.\n\n> System: OSX v11.7.11, R v4.5.2\n>\n> TIA,\n>\n> --\n> Andr? Luiz Tietbohl Ramos, PhD.\n>\n>         [[alternative HTML version deleted]]\n>\n> _______________________________________________\n> R-SIG-Finance at r-project.org mailing list\n> https://stat.ethz.ch/mailman/listinfo/r-sig-finance\n> -- Subscriber-posting only. If you want to post, subscribe first.\n> -- Also note that this is not the r-help list where general R questions should go.\n\n\n\n-- \nJoshua Ulrich  |  about.me/joshuaulrich\nFOSS Trading  |  www.fosstrading.com",
+      "body_snippet": "On Mon, Dec 7, 2026 at 12:08?PM Andre Luiz Tietbohl Ramos\n<andreltramos at gmail.com> wrote:\n>\n> Hello everyone,\n>\n> I wonder is the package could be used for finding the 250d breakout points\n> along ",
+      "thread_id": "thread-d470dca12da2",
+      "thread_depth": 1,
+      "month": "2026-12",
+      "source_url": "https://stat.ethz.ch/pipermail/r-sig-finance/2026q4/015368.html"
     }
   ],
   "threads": [
@@ -52,6 +88,18 @@
       "started": "2026-12-05T19:13:28Z",
       "last_reply": "2026-12-05T20:28:44Z",
       "root_message_id": "msg-fe3b8970acdd"
+    },
+    {
+      "id": "thread-d470dca12da2",
+      "subject": "Using BreakPoints package for 250d breakout on close price series",
+      "message_count": 2,
+      "participants": [
+        "Andre Luiz Tietbohl Ramos",
+        "Joshua Ulrich"
+      ],
+      "started": "2026-12-07T18:07:54Z",
+      "last_reply": "2026-12-07T18:40:35Z",
+      "root_message_id": "msg-d470dca12da2"
     }
   ]
 }
